@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabitTracker.ViewModels"
+             x:Class="HabitTracker.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="Настройки"
+             Style="{StaticResource PageStyle}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}"
+                             Spacing="{StaticResource SectionSpacing}">
+
+            <Label Text="Оформление" Style="{StaticResource SectionLabelStyle}" />
+
+            <Border Style="{StaticResource HabitCardStyle}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource ItemSpacing}">
+
+                    <VerticalStackLayout Grid.Column="0"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Тёмная тема"
+                               Style="{StaticResource HabitNameLabelStyle}" />
+                        <Label Text="{Binding ThemeDescription}"
+                               Style="{StaticResource SecondaryLabelStyle}" />
+                        <Label Text="{Binding ThemeName, StringFormat='Сейчас: {0} тема'}"
+                               Style="{StaticResource SecondaryLabelStyle}" />
+                    </VerticalStackLayout>
+
+                    <Switch Grid.Column="1"
+                            IsToggled="{Binding IsDarkTheme, Mode=TwoWay}"
+                            Style="{StaticResource SwitchStyle}"
+                            VerticalOptions="Center"
+                            SemanticProperties.Description="Переключить светлую и тёмную тему" />
+                </Grid>
+            </Border>
+
+            <Label Text="О приложении" Style="{StaticResource SectionLabelStyle}" />
+
+            <Border Style="{StaticResource HabitCardStyle}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Трекер привычек"
+                           Style="{StaticResource HabitNameLabelStyle}" />
+                    <Label Text="{Binding VersionText}"
+                           Style="{StaticResource SecondaryLabelStyle}" />
+                    <Label Text="Данные хранятся только на этом устройстве."
+                           Style="{StaticResource SecondaryLabelStyle}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
