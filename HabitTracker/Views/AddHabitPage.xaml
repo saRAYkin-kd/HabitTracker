@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabitTracker.ViewModels"
+             xmlns:conv="clr-namespace:HabitTracker.Converters"
+             xmlns:behaviors="clr-namespace:HabitTracker.Behaviors"
+             x:Class="HabitTracker.AddHabitPage"
+             x:DataType="vm:AddHabitViewModel"
+             Title="Новая привычка"
+             Shell.TabBarIsVisible="False"
+             Style="{StaticResource PageStyle}">
+
+    <ContentPage.Resources>
+        <conv:HexToColorConverter x:Key="HexToColor" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}"
+                             Spacing="{StaticResource SectionSpacing}">
+
+            <Label Text="Название *" Style="{StaticResource SecondaryLabelStyle}" />
+            <Entry Placeholder="Например, пить воду"
+                   MaxLength="50"
+                   ReturnType="Next"
+                   Text="{Binding Name, Mode=TwoWay}"
+                   Style="{StaticResource EntryStyle}"
+                   SemanticProperties.Description="Название привычки">
+                <Entry.Behaviors>
+                    <behaviors:EventToCommandBehavior EventName="Unfocused"
+                                                      Command="{Binding NameUnfocusedCommand}" />
+                </Entry.Behaviors>
+            </Entry>
+            <Label Text="{Binding NameCounter}" Style="{StaticResource SecondaryLabelStyle}" />
+            <Label Text="{Binding NameError}"
+                   IsVisible="{Binding HasNameError}"
+                   Style="{StaticResource ErrorLabelStyle}" />
+
+            <Label Text="Описание" Style="{StaticResource SectionLabelStyle}" />
+            <Editor Placeholder="Подробности (необязательно)"
+                    MaxLength="200"
+                    AutoSize="TextChanges"
+                    Text="{Binding Description, Mode=TwoWay}"
+                    Style="{StaticResource EditorStyle}"
+                    SemanticProperties.Description="Описание привычки" />
+            <Label Text="{Binding DescriptionCounter}" Style="{StaticResource SecondaryLabelStyle}" />
+            <Label Text="{Binding DescriptionError}"
+                   IsVisible="{Binding HasDescriptionError}"
+                   Style="{StaticResource ErrorLabelStyle}" />
+
+            <Label Text="Иконка" Style="{StaticResource SectionLabelStyle}" />
+            <Picker ItemsSource="{Binding IconOptions}"
+                    ItemDisplayBinding="{Binding Title}"
+                    SelectedItem="{Binding SelectedIcon, Mode=TwoWay}"
+                    Style="{StaticResource PickerStyle}"
+                    SemanticProperties.Description="Выбор иконки привычки" />
+
+            <Label Text="Цвет" Style="{StaticResource SectionLabelStyle}" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Picker Grid.Column="0"
+                        ItemsSource="{Binding ColorOptions}"
+                        ItemDisplayBinding="{Binding Title}"
+                        SelectedItem="{Binding SelectedColor, Mode=TwoWay}"
+                        Style="{StaticResource PickerStyle}"
+                        SemanticProperties.Description="Выбор цвета привычки" />
+                <Border Grid.Column="1"
+                        WidthRequest="{StaticResource ColorSwatchSize}"
+                        HeightRequest="{StaticResource ColorSwatchSize}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14"
+                        BackgroundColor="{Binding PreviewColorHex, Converter={StaticResource HexToColor}}"
+                        VerticalOptions="Center" />
+            </Grid>
+
+            <Label Text="Цель" Style="{StaticResource SectionLabelStyle}" />
+            <Picker ItemsSource="{Binding GoalOptions}"
+                    ItemDisplayBinding="{Binding Title}"
+                    SelectedItem="{Binding SelectedGoal, Mode=TwoWay}"
+                    Style="{StaticResource PickerStyle}"
+                    SemanticProperties.Description="Выбор цели в днях" />
+
+            <Label Text="Предпросмотр:" Style="{StaticResource SectionLabelStyle}" />
+            <Border Style="{StaticResource HabitCardStyle}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource IconSpacing}">
+                    <Border Grid.Column="0"
+                            WidthRequest="{StaticResource IconCircleSize}"
+                            HeightRequest="{StaticResource IconCircleSize}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 22"
+                            BackgroundColor="{Binding PreviewColorHex, Converter={StaticResource HexToColor}}"
+                            VerticalOptions="Center">
+                        <Label Text="{Binding PreviewGlyph}" Style="{StaticResource GlyphLabelStyle}" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding PreviewName}" Style="{StaticResource HabitNameLabelStyle}" />
+                        <Label Text="{Binding PreviewStreakText}" Style="{StaticResource SecondaryLabelStyle}" />
+                        <ProgressBar Style="{StaticResource ProgressBarStyle}"
+                                     Progress="0"
+                                     ProgressColor="{Binding PreviewColorHex, Converter={StaticResource HexToColor}}" />
+                        <Label Text="{Binding PreviewProgressText}" Style="{StaticResource SecondaryLabelStyle}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   Style="{StaticResource ErrorLabelStyle}" />
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="{StaticResource ItemSpacing}"
+                  Margin="0,8,0,0">
+                <Button Grid.Column="0"
+                        Text="Отмена"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding CancelCommand}"
+                        SemanticProperties.Description="Отменить создание привычки" />
+                <Button Grid.Column="1"
+                        Text="Сохранить"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Command="{Binding SaveCommand}"
+                        SemanticProperties.Description="Сохранить новую привычку" />
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Размеры шрифтов -->
+    <x:Double x:Key="TitleFontSize">28</x:Double>
+    <x:Double x:Key="SubtitleFontSize">22</x:Double>
+    <x:Double x:Key="BodyFontSize">16</x:Double>
+    <x:Double x:Key="SecondaryFontSize">13</x:Double>
+    <x:Double x:Key="StatValueFontSize">32</x:Double>
+    <x:Double x:Key="StatValueSmallFontSize">22</x:Double>
+    <x:Double x:Key="GlyphFontSize">22</x:Double>
+    <x:Double x:Key="EmptyStateGlyphFontSize">48</x:Double>
+
+    <!-- Размеры элементов -->
+    <x:Double x:Key="IconCircleSize">44</x:Double>
+    <x:Double x:Key="ColorSwatchSize">28</x:Double>
+    <x:Double x:Key="TouchSize">44</x:Double>
+    <x:Double x:Key="ProgressBarHeight">8</x:Double>
+
+    <!-- Отступы -->
+    <Thickness x:Key="PagePadding">16</Thickness>
+    <Thickness x:Key="CardPadding">12</Thickness>
+    <Thickness x:Key="CardMargin">0,6</Thickness>
+    <Thickness x:Key="EmptyStateMargin">0,32</Thickness>
+    <Thickness x:Key="TilePadding">8</Thickness>
+
+    <!-- Промежутки -->
+    <x:Double x:Key="SectionSpacing">10</x:Double>
+    <x:Double x:Key="ItemSpacing">8</x:Double>
+    <x:Double x:Key="IconSpacing">12</x:Double>
+
+</ResourceDictionary>
