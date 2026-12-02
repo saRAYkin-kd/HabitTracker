@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="HabitTracker.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:HabitTracker"
+       Shell.FlyoutBehavior="Disabled"
+       Title="Трекер привычек"
+
+       Shell.BackgroundColor="{AppThemeBinding Light={StaticResource AppCardColor},
+                                               Dark={StaticResource AppCardColorDark}}"
+       Shell.ForegroundColor="{AppThemeBinding Light={StaticResource AppPrimaryColor},
+                                               Dark={StaticResource AppPrimaryColorDark}}"
+       Shell.TitleColor="{AppThemeBinding Light={StaticResource AppTextColor},
+                                           Dark={StaticResource AppTextColorDark}}"
+
+       Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource AppCardColor},
+                                                     Dark={StaticResource AppCardColorDark}}"
+       Shell.TabBarForegroundColor="{AppThemeBinding Light={StaticResource AppPrimaryColor},
+                                                     Dark={StaticResource AppPrimaryColorDark}}"
+       Shell.TabBarTitleColor="{AppThemeBinding Light={StaticResource AppPrimaryColor},
+                                                Dark={StaticResource AppPrimaryColorDark}}"
+       Shell.TabBarUnselectedColor="{AppThemeBinding Light={StaticResource AppMutedTextColor},
+                                                     Dark={StaticResource AppMutedTextColorDark}}">
+
+    <TabBar>
+        <ShellContent Title="Привычки"
+                      Icon="tab_habits.png"
+                      Route="habits"
+                      ContentTemplate="{DataTemplate local:HabitsPage}" />
+
+        <ShellContent Title="Статистика"
+                      Icon="tab_stats.png"
+                      Route="stats"
+                      ContentTemplate="{DataTemplate local:StatisticsPage}" />
+
+        <ShellContent Title="Настройки"
+                      Icon="tab_settings.png"
+                      Route="settings"
+                      ContentTemplate="{DataTemplate local:SettingsPage}" />
+    </TabBar>
+
+</Shell>
