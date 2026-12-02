@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!-- Для Windows добавьте: net10.0-windows10.0.19041.0 -->
+        <TargetFrameworks>net10.0-android</TargetFrameworks>
+        <OutputType>Exe</OutputType>
+        <RootNamespace>HabitTracker</RootNamespace>
+        <UseMaui>true</UseMaui>
+        <SingleProject>true</SingleProject>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+
+        <ApplicationTitle>HabitTracker</ApplicationTitle>
+        <ApplicationId>com.companyname.habittracker</ApplicationId>
+        <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+        <ApplicationVersion>1</ApplicationVersion>
+
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+        <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#2B6CB0" />
+        <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#2B6CB0" BaseSize="128,128" />
+        <MauiImage Include="Resources\Images\*" />
+        <MauiFont Include="Resources\Fonts\*" />
+        <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+        <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+        <PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.10" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\HabitTracker.Core\HabitTracker.Core.csproj" />
+    </ItemGroup>
+
+    <!-- Запуск unit-тестов перед сборкой (отключить: -p:SkipTests=true) -->
+    <Target Name="RunUnitTests"
+            BeforeTargets="BeforeBuild"
+            Condition="'$(SkipTests)' != 'true' And '$(DesignTimeBuild)' != 'true'">
+        <Message Importance="high" Text="=== Запуск unit-тестов HabitTracker.Tests ===" />
+        <Exec Command="dotnet test &quot;$(MSBuildProjectDirectory)/../HabitTracker.Tests/HabitTracker.Tests.csproj&quot; --nologo --configuration $(Configuration)"
+              EnvironmentVariables="DOTNET_CLI_UI_LANGUAGE=en;VSLANG=1033" />
+    </Target>
+
+</Project>

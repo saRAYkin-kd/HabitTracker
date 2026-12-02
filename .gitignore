@@ -1,0 +1,14 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+.idea/
+.vs/
+TestResults/
+coveragereport/
+*.user
+*.db3
+
+# Учебные материалы
+HabitTracker.Tests/Practice_RESULT.md
