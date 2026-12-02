@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabitTracker.ViewModels"
+             xmlns:conv="clr-namespace:HabitTracker.Converters"
+             x:Class="HabitTracker.HabitDetailsPage"
+             x:DataType="vm:HabitDetailsViewModel"
+             Title="Детали привычки"
+             Style="{StaticResource PageStyle}">
+
+    <ContentPage.Resources>
+        <conv:HexToColorConverter x:Key="HexToColor" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}"
+                             Spacing="{StaticResource SectionSpacing}">
+
+            <Label Text="Привычка не найдена"
+                   IsVisible="{Binding NotFound}"
+                   Style="{StaticResource ErrorLabelStyle}" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   Style="{StaticResource ErrorLabelStyle}" />
+
+            <Label Text="{Binding StatusMessage}"
+                   IsVisible="{Binding HasStatusMessage}"
+                   Style="{StaticResource SuccessLabelStyle}" />
+
+            <Border Style="{StaticResource HabitCardStyle}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource IconSpacing}">
+                    <Border Grid.Column="0"
+                            WidthRequest="{StaticResource IconCircleSize}"
+                            HeightRequest="{StaticResource IconCircleSize}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 22"
+                            BackgroundColor="{Binding ColorHex, Converter={StaticResource HexToColor}}"
+                            VerticalOptions="Center">
+                        <Label Text="{Binding Glyph}" Style="{StaticResource GlyphLabelStyle}" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding Name}"
+                               Style="{StaticResource TitleLabelStyle}"
+                               FontSize="{StaticResource SubtitleFontSize}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="{Binding StreakText}" Style="{StaticResource BodyLabelStyle}" />
+                        <Label Text="{Binding StreakBrokenText}"
+                               IsVisible="{Binding IsStreakBroken}"
+                               Style="{StaticResource WarningLabelStyle}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource HabitCardStyle}">
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Прогресс до цели" Style="{StaticResource BodyLabelStyle}" />
+                        <Label Grid.Column="1" Text="{Binding ProgressText}"
+                               Style="{StaticResource HabitNameLabelStyle}" />
+                    </Grid>
+                    <ProgressBar Style="{StaticResource ProgressBarStyle}"
+                                 Progress="{Binding Progress}"
+                                 ProgressColor="{Binding ColorHex, Converter={StaticResource HexToColor}}"
+                                 SemanticProperties.Description="Прогресс до цели" />
+                    <Label Text="🏆 Цель достигнута!"
+                           IsVisible="{Binding IsGoalReached}"
+                           Style="{StaticResource SuccessLabelStyle}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Описание" Style="{StaticResource SectionLabelStyle}" />
+            <Label Text="{Binding Description}" Style="{StaticResource BodyLabelStyle}" />
+
+            <Label Text="{Binding BestStreakText}" Style="{StaticResource BodyLabelStyle}" />
+            <Label Text="{Binding CreatedText}" Style="{StaticResource SecondaryLabelStyle}" />
+
+            <Button Text="{Binding MarkButtonText}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Command="{Binding MarkCommand}"
+                    SemanticProperties.Description="Отметить привычку выполненной сегодня" />
+            <Button Text="Удалить привычку"
+                    Style="{StaticResource DangerButtonStyle}"
+                    Command="{Binding DeleteCommand}"
+                    SemanticProperties.Description="Удалить привычку" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
