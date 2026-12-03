@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabitTracker.ViewModels"
+             xmlns:conv="clr-namespace:HabitTracker.Converters"
+             x:Class="HabitTracker.HabitsPage"
+             x:DataType="vm:HabitsViewModel"
+             Title="Привычки"
+             Style="{StaticResource PageStyle}">
+
+    <ContentPage.Resources>
+        <conv:HexToColorConverter x:Key="HexToColor" />
+    </ContentPage.Resources>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+"
+                     Command="{Binding AddCommand}"
+                     SemanticProperties.Description="Добавить привычку" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="{StaticResource SectionSpacing}"
+          Padding="{StaticResource PagePadding}">
+
+        <!-- Строка 0: баннер ошибки (N09/N10) -->
+        <Border Grid.Row="0"
+                IsVisible="{Binding HasError}"
+                Style="{StaticResource HabitCardStyle}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Label Grid.Column="0"
+                       Text="{Binding ErrorMessage}"
+                       Style="{StaticResource ErrorLabelStyle}"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="Повторить"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding RefreshCommand}"
+                        SemanticProperties.Description="Повторить загрузку привычек" />
+            </Grid>
+        </Border>
+
+        <!-- Строка 1: сводка и индикатор загрузки -->
+        <HorizontalStackLayout Grid.Row="1" Spacing="8">
+            <Label Text="{Binding SummaryText}"
+                   Style="{StaticResource SecondaryLabelStyle}"
+                   VerticalOptions="Center" />
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               HeightRequest="16" WidthRequest="16" />
+        </HorizontalStackLayout>
+
+        <!-- Строка 2: строка состояния -->
+        <Label Grid.Row="2"
+               Text="{Binding StatusMessage}"
+               IsVisible="{Binding HasStatusMessage}"
+               Style="{StaticResource SuccessLabelStyle}" />
+
+        <!-- Строка 3: список -->
+        <RefreshView Grid.Row="3"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Habits}"
+                            SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Spacing="{StaticResource ItemSpacing}"
+                                         Margin="{StaticResource EmptyStateMargin}"
+                                         HorizontalOptions="Center">
+                        <Label Text="🕵️"
+                               FontSize="{StaticResource EmptyStateGlyphFontSize}"
+                               HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding EmptyText}"
+                               Style="{StaticResource SecondaryLabelStyle}"
+                               HorizontalTextAlignment="Center" />
+                        <Button Text="Добавить первую привычку"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Command="{Binding AddCommand}"
+                                SemanticProperties.Description="Добавить первую привычку" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HabitCardModel">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems Mode="Execute">
+                                    <SwipeItem Text="Удалить"
+                                               BackgroundColor="{AppThemeBinding Light={StaticResource AppErrorColor},
+                                                                                 Dark={StaticResource AppErrorColorDark}}"
+                                               Command="{Binding DeleteCommand,
+                                                         Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}}"
+                                               CommandParameter="{Binding .}"
+                                               SemanticProperties.Description="Удалить привычку" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Border Style="{StaticResource HabitCardStyle}">
+                                <Border.Shadow>
+                                    <Shadow Brush="Black" Opacity="0.08" Radius="8" Offset="0,2" />
+                                </Border.Shadow>
+
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6">
+
+                                    <!-- Иконка + название + серия (тап открывает детали) -->
+                                    <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource IconSpacing}">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding OpenDetailsCommand,
+                                                          Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}}"
+                                                CommandParameter="{Binding .}" />
+                                        </Grid.GestureRecognizers>
+
+                                        <Border Grid.Column="0"
+                                                WidthRequest="{StaticResource IconCircleSize}"
+                                                HeightRequest="{StaticResource IconCircleSize}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 22"
+                                                BackgroundColor="{Binding ColorHex, Converter={StaticResource HexToColor}}"
+                                                VerticalOptions="Center">
+                                            <Label Text="{Binding Glyph}" Style="{StaticResource GlyphLabelStyle}" />
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}"
+                                                   Style="{StaticResource HabitNameLabelStyle}"
+                                                   SemanticProperties.HeadingLevel="Level2" />
+                                            <Label Text="{Binding StreakText}"
+                                                   Style="{StaticResource SecondaryLabelStyle}" />
+                                            <!-- N05 -->
+                                            <Label Text="{Binding StreakBrokenText}"
+                                                   IsVisible="{Binding IsStreakBroken}"
+                                                   Style="{StaticResource WarningLabelStyle}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                    <ProgressBar Grid.Row="1"
+                                                 Style="{StaticResource ProgressBarStyle}"
+                                                 Progress="{Binding Progress}"
+                                                 ProgressColor="{Binding ColorHex, Converter={StaticResource HexToColor}}"
+                                                 SemanticProperties.Description="Прогресс до цели" />
+
+                                    <Label Grid.Row="2"
+                                           Text="{Binding ProgressText}"
+                                           Style="{StaticResource SecondaryLabelStyle}" />
+
+                                    <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <Button Grid.Column="0"
+                                                Text="{Binding ButtonText}"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                IsEnabled="{Binding IsDoneToday, Converter={StaticResource InvertBool}}"
+                                                Command="{Binding MarkCommand,
+                                                          Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}}"
+                                                CommandParameter="{Binding .}"
+                                                SemanticProperties.Description="Отметить привычку выполненной сегодня" />
+                                        <Button Grid.Column="1"
+                                                Text="🗑"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                WidthRequest="{StaticResource TouchSize}"
+                                                HeightRequest="{StaticResource TouchSize}"
+                                                Padding="0"
+                                                Command="{Binding DeleteCommand,
+                                                          Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}}"
+                                                CommandParameter="{Binding .}"
+                                                SemanticProperties.Description="Удалить привычку" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

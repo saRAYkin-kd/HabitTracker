@@ -1,0 +1,8 @@
+#!/bin/sh
+# Проверка перед отправкой: тесты Core должны проходить.
+set -e
+
+echo "=== pre-push: запуск тестов ==="
+dotnet test HabitTracker.Tests/HabitTracker.Tests.csproj --nologo --configuration Release
+
+echo "=== pre-push: тесты пройдены ==="
